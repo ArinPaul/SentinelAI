@@ -62,5 +62,8 @@ jobs:
       - name: Check formatting
         run: make format-check
 
+      - name: Run unit tests
+        run: make test-unit
+        
       - name: Run Spark smoke test
         run: make test-spark

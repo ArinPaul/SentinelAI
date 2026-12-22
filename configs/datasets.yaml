@@ -1,0 +1,38 @@
+datasets:
+  rcaeval:
+    repo_id: "phamquiluan/RCAEval"
+    repo_type: "dataset"
+    revision: "8b6c06a7a15bcecdbf70b611a13b789c5925dc17"
+
+    raw_dir: "data/raw/rcaeval"
+
+    metadata_file: "cases.parquet"
+
+    benchmark: "RE1-OB"
+
+    sample_case: "re1ob_adservice_cpu_1"
+
+    telemetry_files:
+      - "metrics.parquet"
+      - "inject_time.txt"
+
+    fault_types:
+      - "cpu"
+      - "mem"
+      - "disk"
+      - "delay"
+      - "loss"
+
+    split:
+      train:
+        - 1
+        - 2
+        - 3
+      validation:
+        - 4
+      test:
+        - 5
+
+  alibaba:
+    raw_dir: "data/raw/alibaba"
+    version: "2022"
