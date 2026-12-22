@@ -29,7 +29,21 @@ format-check:
 test-spark:
 	$(PYTHON) scripts/test_spark.py
 
-check: lint format-check test-spark
+check: lint format-check test-unit test-spark
 
 notebook:
 	$(PYTHON) -m jupyter lab
+
+.PHONY: test-unit coverage download-rcaeval
+
+test-unit:
+	$(PYTHON) -m pytest tests/unit/ -v
+
+coverage:
+	$(PYTHON) -m pytest tests/unit/ \
+		--cov=sentinelai.ingestion \
+		--cov-report=term-missing \
+		--cov-fail-under=90
+
+download-rcaeval:
+	$(PYTHON) scripts/prepare_rcaeval.py
