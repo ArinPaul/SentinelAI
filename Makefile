@@ -40,7 +40,10 @@ test-unit:
 	$(PYTHON) -m pytest tests/unit/ -v
 
 coverage:
-	$(PYTHON) -m pytest tests/unit/ --cov=sentinelai.ingestion --cov-report=term-missing
+	$(PYTHON) -m pytest tests/unit/ \
+		--cov=sentinelai.ingestion \
+		--cov-report=term-missing \
+		--cov-fail-under=90
 
 download-rcaeval:
 	$(PYTHON) scripts/prepare_rcaeval.py

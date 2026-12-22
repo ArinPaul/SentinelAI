@@ -146,3 +146,39 @@ def test_unordered_timestamps(sample_case):
 
     assert not result["valid_timestamp_order"]
     assert not result["validation_passed"]
+
+
+def test_missing_time_column(sample_case):
+    case_dir, metadata = sample_case
+
+    path = case_dir / "metrics.parquet"
+
+    df = pd.read_parquet(path)
+
+    df = df.drop(columns=["time"])
+
+    df.to_parquet(path, index=False)
+
+    with pytest.raises(
+        ValueError,
+        match="Missing time column",
+    ):
+        validate_case(case_dir, metadata)
+
+
+def test_empty_telemetry(sample_case):
+    case_dir, metadata = sample_case
+
+    path = case_dir / "metrics.parquet"
+
+    df = pd.read_parquet(path)
+
+    df = df.iloc[:0]
+
+    df.to_parquet(path, index=False)
+
+    with pytest.raises(
+        ValueError,
+        match="Empty telemetry",
+    ):
+        validate_case(case_dir, metadata)
