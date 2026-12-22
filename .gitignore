@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw and processed datasets
+data/raw/**
+data/interim/**
+data/processed/**
+
+!data/**/
+!data/**/.gitkeep
+
+# Model artifacts
+models/**
+!models/.gitkeep
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Experiment tracking
+mlruns/
+mlartifacts/
+wandb/
+experiments/**
+!experiments/.gitkeep
+
+# Apache Spark
+spark-warehouse/
+metastore_db/
+derby.log
+spark-events/
+checkpoints/
+
+# Logs
+*.log
+logs/
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+.next/
+coverage/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
